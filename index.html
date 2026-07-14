@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f0e8" />
+    <meta name="description" content="Calculadora interna de precios de Clean & Deco." />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Clean & Deco | Calculadora</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <a class="brand" href="#inicio" aria-label="Clean y Deco, ir a calculadora">
+          <img src="assets/logo.svg" width="42" height="42" alt="" />
+          <span>
+            <strong>Clean <i>&amp;</i> Deco</strong>
+            <small>precios con claridad</small>
+          </span>
+        </a>
+        <p id="offline-status" class="connection-status" role="status">Modo local</p>
+      </header>
+
+      <main id="inicio" class="content">
+        <section id="calculator-view" class="view" aria-labelledby="page-title">
+          <div class="intro">
+            <p class="eyebrow">Herramienta interna</p>
+            <h1 id="page-title">Calculá un precio justo.</h1>
+            <p>Completá los datos y obtené una recomendación inmediata.</p>
+          </div>
+
+          <form id="calculator-form" novalidate>
+            <section class="form-card" aria-labelledby="product-title">
+              <div class="section-heading">
+                <span class="section-number" aria-hidden="true">01</span>
+                <h2 id="product-title">Mi producto</h2>
+              </div>
+              <div class="field-grid">
+                <div class="field field-full">
+                  <label for="product-name">Producto <span>(opcional)</span></label>
+                  <input id="product-name" name="productName" type="text" maxlength="70" autocomplete="off" placeholder="Ej. Desinfectante lavanda" />
+                </div>
+                <div class="field">
+                  <label for="product-cost">Costo del producto <span>($)</span></label>
+                  <input id="product-cost" name="productCost" type="text" inputmode="decimal" autocomplete="off" aria-describedby="product-cost-error" placeholder="0,00" />
+                  <p id="product-cost-error" class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="product-quantity">Cantidad <span>(litros)</span></label>
+                  <input id="product-quantity" name="productQuantity" type="text" inputmode="decimal" autocomplete="off" aria-describedby="product-quantity-error" placeholder="0,00" />
+                  <p id="product-quantity-error" class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-card" aria-labelledby="competition-title">
+              <div class="section-heading">
+                <span class="section-number" aria-hidden="true">02</span>
+                <h2 id="competition-title">Competencia</h2>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="competitor-price">Precio del producto <span>($)</span></label>
+                  <input id="competitor-price" name="competitorPrice" type="text" inputmode="decimal" autocomplete="off" aria-describedby="competitor-price-error" placeholder="0,00" />
+                  <p id="competitor-price-error" class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="competitor-quantity">Cantidad <span>(litros)</span></label>
+                  <input id="competitor-quantity" name="competitorQuantity" type="text" inputmode="decimal" autocomplete="off" aria-describedby="competitor-quantity-error" placeholder="0,00" />
+                  <p id="competitor-quantity-error" class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-card settings-card" aria-labelledby="settings-title">
+              <div class="section-heading">
+                <span class="section-number" aria-hidden="true">03</span>
+                <h2 id="settings-title">Configuración</h2>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="inflation">Inflación mensual <span>(%)</span></label>
+                  <input id="inflation" name="inflation" type="text" inputmode="decimal" autocomplete="off" aria-describedby="inflation-error inflation-note" placeholder="0,00" />
+                  <p id="inflation-error" class="field-error" aria-live="polite"></p>
+                  <p id="inflation-note" class="field-help">Se guarda automáticamente.</p>
+                </div>
+                <div class="field">
+                  <label for="margin">Margen deseado <span>(%)</span></label>
+                  <input id="margin" name="margin" type="text" inputmode="decimal" autocomplete="off" aria-describedby="margin-error margin-note" placeholder="30,00" />
+                  <p id="margin-error" class="field-error" aria-live="polite"></p>
+                  <p id="margin-note" class="field-help">Se guarda automáticamente.</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="form-actions">
+              <button id="save-calculation" class="button button-primary" type="button" disabled>Guardar en historial</button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <section class="results-card" aria-labelledby="results-title">
+            <div class="results-heading">
+              <div>
+                <p class="eyebrow">Resultado</p>
+                <h2 id="results-title">Tu recomendación</h2>
+              </div>
+              <span id="results-state" class="results-state">Esperando datos</span>
+            </div>
+            <div id="results-empty" class="results-empty">
+              Ingresá los valores para ver el precio sugerido.
+            </div>
+            <div id="results-content" class="results-content" hidden aria-live="polite">
+              <div class="price-highlight">
+                <span>Precio sugerido ajustado</span>
+                <strong id="suggested-price-adjusted">$0,00</strong>
+                <small id="price-context">por envase</small>
+              </div>
+              <dl class="metrics-grid">
+                <div><dt>Costo por litro</dt><dd id="cost-per-liter">—</dd></div>
+                <div><dt>Competencia por litro</dt><dd id="competitor-price-per-liter">—</dd></div>
+                <div><dt>Precio sugerido</dt><dd id="suggested-price">—</dd></div>
+                <div><dt>Ganancia</dt><dd id="profit-currency">—</dd></div>
+                <div><dt>Ganancia porcentual</dt><dd id="profit-percentage">—</dd></div>
+                <div><dt>Margen real obtenido</dt><dd id="actual-margin">—</dd></div>
+              </dl>
+              <div class="comparison" aria-labelledby="comparison-title">
+                <div class="comparison-labels">
+                  <span id="comparison-title">Comparado con la competencia</span>
+                  <strong id="difference-percentage">—</strong>
+                </div>
+                <div class="comparison-track" aria-hidden="true"><span id="comparison-marker"></span></div>
+                <div class="comparison-scale"><span>Más barato</span><span>Similar</span><span>Más caro</span></div>
+                <p id="competitiveness-copy" class="competitiveness-copy">—</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="history-view" class="view" hidden aria-labelledby="history-title">
+          <div class="history-heading">
+            <div>
+              <p class="eyebrow">Registros guardados</p>
+              <h1 id="history-title">Historial</h1>
+            </div>
+            <button id="clear-history" class="button button-quiet" type="button" disabled>Borrar todo</button>
+          </div>
+          <p id="history-status" class="form-status" role="status" aria-live="polite"></p>
+          <div id="history-list" class="history-list"></div>
+          <div id="history-empty" class="history-empty">Todavía no guardaste ningún cálculo.</div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button class="nav-button is-active" type="button" data-view="calculator" aria-current="page">
+          <span aria-hidden="true">⌁</span><span>Calculadora</span>
+        </button>
+        <button class="nav-button" type="button" data-view="history">
+          <span aria-hidden="true">◷</span><span>Historial</span>
+        </button>
+      </nav>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
